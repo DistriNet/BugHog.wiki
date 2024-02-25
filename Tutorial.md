@@ -1,7 +1,7 @@
 # Introduction
 
 Whether you're a seasoned bug hunter or just starting out, this tutorial will make sure you get a hold of the BugHog basics.
-At the end, you will have utilized BugHog to identify the lifecycle of a publicly disclosed bug, by leveraging its _proof of concept_ in hundreds of automated experiments.
+At the end, you will have utilized BugHog to identify the lifecycle of a publicly disclosed bug, by leveraging its _proof of concept_ in more than 100 automated experiments.
 
 Before we set out on our 30-minute adventure, make sure you have access to the following **prerequisites**:
 - Docker installation
@@ -13,7 +13,8 @@ Before we set out on our 30-minute adventure, make sure you have access to the f
 As you explore the world of web browser, you stumble upon this intriguing artifact - a [dead bug](https://bugs.chromium.org/p/chromium/issues/detail?id=971231) in Chromium.
 I say _dead_, because this particular bug has been fixed according to the linked bug report.
 Moreover it's juicy, as the reporter was awarded a bug bounty of $1000!
-As such, curiosity piques your inner entomologist, making your mind grind on some very essential questions.
+Such bounties are not uncommon when bugs impact security policies, as is the case here, given that this bug acts as a bypass for the Content Security Policy (CSP)
+This piques the curiusity of your inner entomologist, making your mind grind on some very essential questions.
 
 _Where did the bug come from? How long has it been around? Is it truly deceased?_
 
@@ -55,7 +56,7 @@ Indeed, our bug report does exactly this, but still, every bug that is to be eva
 To save your valuable time, this has already been done; our particular bug has been integrated in [this folder](experiments/CSP/c971231).
 As you can see, it contains the web page that reproduces the bug, based on the report's PoC.
 
-> :bulb: Further details on integrating PoCs can be found [here](todo), however, this not required for completing this tutorial.
+> :bulb: Further details on integrating PoCs can be found [here](https://github.com/DistriNet/BugHog-web/blob/main/experiments/README.md), however, this not required for completing this tutorial.
 
 
 ### Bisecting the bug
@@ -83,11 +84,11 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
 3. **Select the history segment to be evaluated**
 
     How far do we want to go back in time?
-    Do we want to evaluate recent browser versions as well?
-    Let's just keep it straightforward and run our evaluation between versions 24 and 124.
-    This can be configured in the `Evaluation range` panel; fill in the `Lower version` and `Upper version` fields.
+    And do we want to evaluate recent browser versions as well?
+    Let's keep it straightforward and run our evaluation from the very first binary that supports CSP until a very recent binary.
+    You can configure this in the `Evaluation range` panel by filling in the `Lower rev nb` and `Upper rev nb` fields with 165317 and 1251189 respectively."
 
-    This range encompasses over a decade of browser development, reaching back to binaries released in the year 2012.
+    This range roughly represents all binaries between version 25 and 123 of Chromium, encompassing over a decade of browser development and reaching back to binaries released in the year 2012. 
     So, in a way, you could consider BugHog as a time-traveling hog tracing bugs throughout history.
     That sounds like a query for a generative AI image!
 
@@ -122,7 +123,7 @@ _A few moments later..._
 
 Welcome back!
 If all went well, you should see that at least 25 experiments are finished in the `Results` pane.
-Click the yellow button to give BugHog a graceful pat on the back, this will make it finish its current experiments and stop further tracking.
+Click the yellow button to give BugHog a graceful pat on the back, this will make it finish its ongoing experiments and stop further tracking (this can take a minute).
 
 Interestingly, it appears our bug was resurrected in the past!
 Initially, it seemed to have been introduced around version 40 (hover over the first dot on the `Reproduced` line to verify this), and it was fixed around version 63 (verify this by hoovering over the first dot on the `Not reproduced` line thereafter).
@@ -133,57 +134,69 @@ Fortunately, it was fixed for a second and final time around version 91.
 
 ## Using BugHog for targeted tracking
 
-Alright, BugHog has helped us to already better understand the lifecycle of our bug, but there's more to discover.
+Alright, BugHog has helped us to better understand the lifecycle of our bug, but there's more to discover.
 What about its origins?
-What change to the code base actually introduced our particular bug, for both its first and second introduction?
-We can request BugHog to focus on these parts of the lifecycle; the code changes that introduced or fixed the bug.
+What change to the code base actually introduced this particular bug, for both its first and second introduction?
+We can request BugHog to focus on these parts of the lifecycle.
 
 ### Changing search strategy
 
 In the previous part of this adventure, we used the default option in the `Search strategy` pane: binary sequence.
-Here, BugHog is instructed to just evaluate over the whole browser version range in a uniform manner.
-As you notice from the Gantt chart, all evaluations dots are quite evenly distributed.
+Here, BugHog is instructed to just run experiments over the whole browser revision range in a uniform manner.
+As you can notice from the Gantt chart, all experiment dots are quite evenly distributed.
 
 This time, we will choose for the `Composite search` option.
-Essentially, BugHog will first do a general sweep until the sequence limit is reached.
-Then, it will start to focus on all parts of our results where the reproducibility of our bug changes.
+Essentially, BugHog will first do a general sweep until the `Sequence limit` is reached.
+Then, it will start to focus on all parts of the lifecycle where the reproducibility of our bug changes.
 
-Select `Composite search`, indicate a `Sequence limit` of 50 and click the green start button.
-Don't worry, BugHog will skip all binaries that have been evaluated in the pas run, so no CPU cycles will be wasted!
-Let's give BugHog 10 minutes [TODO] and then let's proceed to the next segment of our adventure.
-
-Again, you'll need more time if you selected less than 8 parallel containers!
-The evaluation should run until BugHog stops on its own before you can proceed.
+To run this new evaluation session, select `Composite search`, indicate a `Sequence limit` of 50 and click the green start button.
+All other fields should remain the same.
+Don't worry, BugHog will skip all binaries that have been evaluated in the past run, so no CPU cycles will be wasted!
+Let's give BugHog 15 minutes and then let's proceed to the next segment of our adventure.
 
 > :bulb: Again, you'll need more time if you selected less than 8 parallel containers!
-> The evaluation should run until BugHog stops on its own before you can proceed to the last part.
 
 
 ### Analyzing our results
 
-Now this is where it gets interesting: as shown by the Gantt chart, more evaluation dots have appeared.
-Let's gracefully terminate our evaluation by clicking the yellow button again.
+BugHog isn't finished yet, but it should have successfully pinpointed the initial bug introduction.
+You have the option to stop the evaluation by clicking the yellow button again, or you can let it continue; BugHog will automatically stop when all introductions and fixes are identified.
 
-Let's zoom in at the first change in reproducibility; around the dots depicting the results of version 39.
-You can zoom in the Gantt chart by scrolling.
+Now, let's delve into the intriguing part: the Gantt chart reveals additional experiment dots.
+We'll focus on the first change in reproducibility, which occurs around the experiments dots of version 39.
+You can zoom into this region on the Gantt chart by scrolling, where you'll discover that the bug was introduced specifically with code revision 294410.
+Since the Chromium source code is publicly available, we can delve deeper into this revision.
+The commit meta-data is available [here](https://crrev.com/294410).
+
+This revision marks what's known as a "Blink roll," where an update of the underlying browser engine Blink is integrated into the Chromium codebase.
+So, it seems the bug stems from a change in the Blink source code.
+
+Let's investigate further by clicking on the first link in the commit message, leading us to the exact set of code changes included in this Blink update.
+Reviewing the commit message titles, we find two relevant to CSP code, but the lower one is the one we're interested in.
+Here, core functionality of CSP has been modified to address a vulnerability mentioned in bug [bug 411600](https://bugs.chromium.org/p/chromium/issues/detail?id=411600), which is referenced in the revision message.
 
 
+# Concluding the adventure
 
+Congratulations! :tada:
 
-Congratulations!
-You have successfully bisected a bug :tada:!
+You have successfully bisected the introduction of a bug!
 
-Use the following command to dismiss BugHog:
+What did we learn by pinpointing thus far?
+- The bug is indeed _dead_, as BugHog could not reproduce it in recent browser binaries.
+- It was introduced with revision 294410 (in 2014), which tried to fix a vulnerability.
+- Although the bug was fixed at a later time, it was eventually reintroduced, impacting the browser again.
+
+If you're interested in discovering how the bug was reintroduced, feel free to continue pinpointing!
+While tutorial ends here, you can always [leave a message](https://github.com/DistriNet/BugHog/issues) in case of issues.
+
+Whenever you want stop BugHog entirely, use the following command in its project folder:
 
 ```bash
 docker compose down
 ```
 
-If you liked this adventure, please leave a :star:!
-If you're interested in more bug tracking, the following bugs might be interesting to track:
+<!-- If you're interested in more bug tracking, the following bugs might be interesting to take a look at:
 - 1
 - 2
-- 3
-
-Or you might as well integrate some new bugs as well?
-
+- 3 -->
