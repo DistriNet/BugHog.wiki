@@ -53,7 +53,7 @@ BugHog leverages dynamic analysis to infer whether a bug can be reproduced at a 
 Bug reports describe how to reproduce the reported bug, often in specific steps, which is called a _proof of concept_ (PoC).
 
 Indeed, our bug report does exactly this, but still, every bug that is to be evaluated needs its PoC to be integrated into BugHog.
-To save you valuable time, this has already been done beforehand; this particular bug has been integrated by the files in [this folder](experiments/CSP/c971231).
+To save you valuable time, this has already been done beforehand; this particular bug has been integrated by the files in [this folder](https://github.com/DistriNet/BugHog/tree/main/experiments/pages/CSP/c971231).
 As you can see, it contains the web page that reproduces the bug, based on the report's PoC.
 
 > :bulb: Further details on integrating PoCs can be found [here](https://github.com/DistriNet/BugHog-web/blob/main/experiments/README.md), however, this not required for completing this tutorial.
@@ -202,8 +202,7 @@ You can simply find out by running the evaluation again for Firefox.
 Be sure to change the evaluated browser in the dropdown menu at the top of the page and to also change the evaluation range.
 To evaluate Firefox's complete development history of CSP, use a revision range of 144546 to 761991.
 Note, however, that exact pinpointing of bug lifecycles in Firefox may pose more challenges, because of the limited availability of revision binaries.
-This is solved by building the missing binaries yourself and placing them in the [binaries folder](binaries).
-This will be covered in another tutorial.
+This is solved by building the missing binaries yourself and providing them to BugHog, which will be covered in another tutorial.
 
 While this tutorial ends here, you can always [leave a message](https://github.com/DistriNet/BugHog/issues) in case of issues, difficulties or questions!
 
