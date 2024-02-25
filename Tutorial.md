@@ -11,10 +11,10 @@ Before we set out on our 30-minute adventure, make sure you have access to the f
 # Adventure time!
 
 As you explore the world of web browser, you stumble upon this intriguing artifact - a [dead bug](https://bugs.chromium.org/p/chromium/issues/detail?id=971231) in Chromium.
-I say _dead_, because this particular bug has been fixed according to the linked bug report.
-Moreover it's juicy, as the reporter was awarded a bug bounty of $1000!
-Such bounties are not uncommon when bugs impact security policies, as is the case here, given that this bug acts as a bypass for the Content Security Policy (CSP)
-This piques the curiusity of your inner entomologist, making your mind grind on some very essential questions.
+I say _dead_ because this particular bug has been fixed according to the linked bug report.
+Moreover, it's juicy, since the reporter was awarded a bug bounty of $1000!
+Such bounties are not uncommon when bugs impact security policies, as is the case here, given that this bug acts as a bypass for the Content Security Policy (CSP).
+This piques the curiosity of your inner entomologist, making your mind grind on some very essential questions.
 
 _Where did the bug come from? How long has it been around? Is it truly deceased?_
 
@@ -26,7 +26,7 @@ Let the adventure commence!
 
 ## Obtaining BugHog
 
-First, let's summon BugHog.
+First, let's summon _the BugHog_.
 The fastest way is cloning this repository and downloading the pre-built Docker images.
 These commands will set you up:
 
@@ -34,11 +34,11 @@ These commands will set you up:
 git clone git@github.com:DistriNet/BugHog.git BugHog  # Clone repository
 cd BugHog
 docker compose pull core web worker                   # Download images
-docker compose up -d core web                         # Boot the images
+docker compose up -d core web                         # Run BugHog
 ```
 
-If all went well, after a few minutes, you should be able to access BugHog's user interface by using your preferred browser to surf to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a>.
-While BugHog will work out-of-the-box, some aspects can be configured in more detail if desired.
+If all goes well, after a few minutes, you should be able to access BugHog's user interface by sufring to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> with your preferred browser.
+While BugHog will work out of the box, some aspects can be configured in more detail if desired.
 For now, we will use its default setup.
 
 
@@ -48,12 +48,12 @@ Let's start simple: first, we just want to get a general idea of [our dead bug](
 
 ### Dissecting the bug
 
-Before BugHog can track a bug, it must be aware of its intricacies, or in other words, it has to know how the bug is reproduced.
-BugHog is based on dynamic analysis to infer wether a bug can be reproduced at a certain moment in the development history of a browser, and as such, we will need to be able to reproduce the bug in browser binaries.
-Bug reports provide a description on how to introduce the reported bug, often in specific steps, called a _proof of concept_ (PoC).
+Before BugHog can track a bug, it must be aware of its intricacies, or in other words, it needs to know how the bug is reproduced.
+BugHog leverages dynamic analysis to infer whether a bug can be reproduced at a certain moment in the development history of a browser, and as such, we will need to be able to reproduce the bug in browser binaries.
+Bug reports describe how to reproduce the reported bug, often in specific steps, which is called a _proof of concept_ (PoC).
 
-Indeed, our bug report does exactly this, but still, every bug that is to be evaluated needs its PoC to be integrated in BugHog.
-To save your valuable time, this has already been done; our particular bug has been integrated in [this folder](experiments/CSP/c971231).
+Indeed, our bug report does exactly this, but still, every bug that is to be evaluated needs its PoC to be integrated into BugHog.
+To save you valuable time, this has already been done beforehand; this particular bug has been integrated by the files in [this folder](experiments/CSP/c971231).
 As you can see, it contains the web page that reproduces the bug, based on the report's PoC.
 
 > :bulb: Further details on integrating PoCs can be found [here](https://github.com/DistriNet/BugHog-web/blob/main/experiments/README.md), however, this not required for completing this tutorial.
@@ -64,15 +64,15 @@ As you can see, it contains the web page that reproduces the bug, based on the r
 Now that we're sure BugHog is familiar with the bug, it's almost time to unleash it!
 We just have to give it a bit more guidance and off we go!
 
-The user interface presented at [http://localhost:5000](http://localhost:5000) might look a bit overwhelming at first, but for this adventure we'll only need a few of its functionalities.
+The user interface presented at [http://localhost:5000](http://localhost:5000) might look a bit overwhelming at first, but for this adventure, we'll only need part of its functionalities.
 
-> :bulb: If at any point you are not sure what something means, you can hoover over the little info signs and BugHog will try to explain it.
+> :bulb: If at any point you are not sure what something means, you can hoover over the little info signs in the UI and BugHog will try to explain it.
 
 1. **Select the bug**
 
-    First select the bug that we want to trace, by clicking the `Project` dropdown menu in the top-left corner and then selecting `CSP`.
+    First, select the bug that we want to trace by clicking the `Project` dropdown menu in the top-left corner and then selecting `CSP`.
     This action will populate the `Experiments` pane with all available experiments of the CSP category.
-    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug id), and tick its box to indicate that this exeperiment should be included in the evaluation.
+    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug's id), and tick its box to indicate that this experiment should be included in the evaluation.
     Now BugHog knows which bug we want to track.
 
 2. **Select the browser**
@@ -86,9 +86,9 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
     How far do we want to go back in time?
     And do we want to evaluate recent browser versions as well?
     Let's keep it straightforward and run our evaluation from the very first binary that supports CSP until a very recent binary.
-    You can configure this in the `Evaluation range` panel by filling in the `Lower rev nb` and `Upper rev nb` fields with 165317 and 1251189 respectively."
+    You can configure this in the `Evaluation range` pane by filling in the `Lower rev nb` and `Upper rev nb` fields with 165317 and 1251189 respectively."
 
-    This range roughly represents all binaries between version 25 and 123 of Chromium, encompassing over a decade of browser development and reaching back to binaries released in the year 2012. 
+    This range roughly represents all Chromium binaries between version 25 and 123, encompassing over a decade of browser development and reaching back to binaries released in the year 2012. 
     So, in a way, you could consider BugHog as a time-traveling hog tracing bugs throughout history.
     That sounds like a query for a generative AI image!
 
@@ -103,13 +103,13 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
 
     The `Results` pane will display the progress and intermediary results of the evaluation.
     Use the `Select an experiment` dropdown menu to select `c971231`.
-    The information in this pane will now be updates based on the progress and results of this experiment.
+    This pane will now be updated with the progress and results of the `cc971231` bug evaluation.
 
 6. **Let loose the BugHog!**
 
     As you can see, there are plenty of other configuration options, but for this adventure, we'll stick to the basics.
     Simply press the big ol' green start button to begin trackin'!
-    You should notice that this green button made way for a yellow and red button, and that the `Status` indicates that BugHog is running.
+    Once clicked, you should notice that this green button eventually makes way for a yellow and red button, and that the `Status` indicates that BugHog is running.
 
 
 ### Analyzing our results
@@ -123,21 +123,25 @@ _A few moments later..._
 
 Welcome back!
 If all went well, you should see that at least 25 experiments are finished in the `Results` pane.
-Click the yellow button to give BugHog a graceful pat on the back, this will make it finish its ongoing experiments and stop further tracking (this can take a minute).
+Click the yellow button to give BugHog a graceful pat on the back.
+This will make it finish the ongoing experiments and stop further tracking (this can take a minute).
 
 Interestingly, it appears our bug was resurrected in the past!
 Initially, it seemed to have been introduced around version 40 (hover over the first dot on the `Reproduced` line to verify this), and it was fixed around version 63 (verify this by hoovering over the first dot on the `Not reproduced` line thereafter).
 However, around version 74, approximately one and a half years later, it was reintroduced!
 In other words, the code base regressed, making this bug a regression bug.
+This regression impacted the browser for about two years!
 Fortunately, it was fixed for a second and final time around version 91.
 
 
 ## Using BugHog for targeted tracking
 
-Alright, BugHog has helped us to better understand the lifecycle of our bug, but there's more to discover.
+Alright, BugHog has helped us to better understand the lifecycle of our bug, as the reporter of the bug also indicated.
+But there's more to discover!
 What about its origins?
 What change to the code base actually introduced this particular bug, for both its first and second introduction?
 We can request BugHog to focus on these parts of the lifecycle.
+
 
 ### Changing search strategy
 
@@ -145,7 +149,7 @@ In the previous part of this adventure, we used the default option in the `Searc
 Here, BugHog is instructed to just run experiments over the whole browser revision range in a uniform manner.
 As you can notice from the Gantt chart, all experiment dots are quite evenly distributed.
 
-This time, we will choose for the `Composite search` option.
+This time, we will choose the `Composite search` option.
 Essentially, BugHog will first do a general sweep until the `Sequence limit` is reached.
 Then, it will start to focus on all parts of the lifecycle where the reproducibility of our bug changes.
 
@@ -154,26 +158,29 @@ All other fields should remain the same.
 Don't worry, BugHog will skip all binaries that have been evaluated in the past run, so no CPU cycles will be wasted!
 Let's give BugHog 15 minutes and then let's proceed to the next segment of our adventure.
 
-> :bulb: Again, you'll need more time if you selected less than 8 parallel containers!
+> :bulb: Again, you'll need more time if you've selected less than 8 parallel containers!
 
 
 ### Analyzing our results
 
 BugHog isn't finished yet, but it should have successfully pinpointed the initial bug introduction.
-You have the option to stop the evaluation by clicking the yellow button again, or you can let it continue; BugHog will automatically stop when all introductions and fixes are identified.
+You have the option to stop the evaluation by clicking the yellow button again, or you can allow it to continue.
+BugHog will automatically stop once all introductions and fixes are identified to the fullest extent possible, depending on the availability of public revision binaries.
 
 Now, let's delve into the intriguing part: the Gantt chart reveals additional experiment dots.
-We'll focus on the first change in reproducibility, which occurs around the experiments dots of version 39.
+We'll focus on the first change in reproducibility, which occurs around the experiment dots of version 39.
 You can zoom into this region on the Gantt chart by scrolling, where you'll discover that the bug was introduced specifically with code revision 294410.
 Since the Chromium source code is publicly available, we can delve deeper into this revision.
 The commit meta-data is available [here](https://crrev.com/294410).
 
-This revision marks what's known as a "Blink roll," where an update of the underlying browser engine Blink is integrated into the Chromium codebase.
+This revision marks what's known as a "Blink roll," where an update of the underlying browser engine Blink is integrated into the Chromium code base.
 So, it seems the bug stems from a change in the Blink source code.
 
 Let's investigate further by clicking on the first link in the commit message, leading us to the exact set of code changes included in this Blink update.
-Reviewing the commit message titles, we find two relevant to CSP code, but the lower one is the one we're interested in.
-Here, core functionality of CSP has been modified to address a vulnerability mentioned in bug [bug 411600](https://bugs.chromium.org/p/chromium/issues/detail?id=411600), which is referenced in the revision message.
+Reviewing the commit message titles, we find two commits relevant to CSP code, but the lower one is the one we're interested in.
+Here, the core functionality of CSP has been modified to address a vulnerability mentioned in [bug 411600](https://bugs.chromium.org/p/chromium/issues/detail?id=411600), which is referenced in the revision message.
+
+As such, we've found out that our bug has been introduced by developers trying to fix another vulnerability!
 
 
 # Concluding the adventure
@@ -184,17 +191,29 @@ You have successfully bisected the introduction of a bug!
 
 What did we learn by pinpointing thus far?
 - The bug is indeed _dead_, as BugHog could not reproduce it in recent browser binaries.
-- It was introduced with revision 294410 (in 2014), which tried to fix a vulnerability.
-- Although the bug was fixed at a later time, it was eventually reintroduced, impacting the browser again.
+- It was introduced with revision 294410, which tried to fix another vulnerability.
+- Although the bug was fixed at a later time, it was eventually reintroduced, impacting the browser again for quite some time (two years!).
 
 If you're interested in discovering how the bug was reintroduced, feel free to continue pinpointing!
-While tutorial ends here, you can always [leave a message](https://github.com/DistriNet/BugHog/issues) in case of issues.
+Or maybe you want to find out whether this bug also affect(ed) Firefox?
+There seems to be no public report describing this bug on their bug reporting platform, but who knows? :eyes:
 
-Whenever you want stop BugHog entirely, use the following command in its project folder:
+You can simply find out by running the evaluation again for Firefox.
+Be sure to change the evaluated browser in the dropdown menu at the top of the page and to also change the evaluation range.
+To evaluate Firefox's complete development history of CSP, use a revision range of 144546 to 761991.
+Note, however, that exact pinpointing of bug lifecycles in Firefox may pose more challenges, because of the limited availability of revision binaries.
+This is solved by building the missing binaries yourself and placing them in the [binaries folder](binaries).
+This will be covered in another tutorial.
+
+While this tutorial ends here, you can always [leave a message](https://github.com/DistriNet/BugHog/issues) in case of issues, difficulties or questions!
+
+Lastly, whenever you want to stop BugHog entirely, use the following command inside its project folder:
 
 ```bash
 docker compose down
 ```
+
+Happy hogging! :bug: :boar:
 
 <!-- If you're interested in more bug tracking, the following bugs might be interesting to take a look at:
 - 1
