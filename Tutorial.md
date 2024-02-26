@@ -31,13 +31,13 @@ The fastest way is cloning this repository and downloading the pre-built Docker 
 These commands will set you up:
 
 ```bash
-git clone git@github.com:DistriNet/BugHog.git BugHog  # Clone repository
+git clone https://github.com/DistriNet/BugHog.git BugHog  # Clone repository
 cd BugHog
 docker compose pull core web worker                   # Download images
 docker compose up -d core web                         # Run BugHog
 ```
 
-If all goes well, after a few minutes, you should be able to access BugHog's user interface by sufring to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> with your preferred browser.
+If all goes well, after a few minutes, you should be able to access BugHog's user interface by surfing to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> with your preferred browser.
 While BugHog will work out of the box, some aspects can be configured in more detail if desired.
 For now, we will use its default setup.
 
