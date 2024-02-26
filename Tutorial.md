@@ -56,7 +56,7 @@ Indeed, our bug report does exactly this, but still, every bug that is to be eva
 To save you valuable time, this has already been done beforehand; this particular bug has been integrated by the files in [this folder](https://github.com/DistriNet/BugHog/tree/main/experiments/pages/CSP/c971231).
 As you can see, it contains the web page that reproduces the bug, based on the report's PoC.
 
-> :bulb: Further details on integrating PoCs can be found [here](https://github.com/DistriNet/BugHog-web/blob/main/experiments/README.md), however, this not required for completing this tutorial.
+> :bulb: Further details on integrating PoCs can be found [here](https://github.com/DistriNet/BugHog-web/blob/main/experiments/README.md), however, this is not required for completing this tutorial.
 
 
 ### Bisecting the bug
