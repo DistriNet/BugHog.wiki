@@ -33,8 +33,8 @@ These commands will set you up:
 ```bash
 git clone https://github.com/DistriNet/BugHog.git BugHog  # Clone repository
 cd BugHog
-docker compose pull core web worker                   # Download images
-docker compose up -d core web                         # Run BugHog
+docker compose pull core web worker                       # Download images
+docker compose up -d core web                             # Run BugHog
 ```
 
 If all goes well, after a few minutes, you should be able to access BugHog's user interface by surfing to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> with your preferred browser.
