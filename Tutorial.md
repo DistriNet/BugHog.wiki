@@ -86,7 +86,7 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
     How far do we want to go back in time?
     And do we want to evaluate recent browser versions as well?
     Let's keep it straightforward and run our evaluation from the very first binary that supports CSP until a very recent binary.
-    You can configure this in the `Evaluation range` pane by filling in the `Lower rev nb` and `Upper rev nb` fields with 165317 and 1251189 respectively."
+    You can configure this in the `Evaluation range` pane by filling in the `Lower rev nb` and `Upper rev nb` fields with 165317 and 1251189 respectively.
 
     This range roughly represents all Chromium binaries between version 25 and 123, encompassing over a decade of browser development and reaching back to binaries released in the year 2012. 
     So, in a way, you could consider BugHog as a time-traveling hog tracing bugs throughout history.
