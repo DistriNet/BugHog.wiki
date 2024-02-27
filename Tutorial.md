@@ -103,7 +103,7 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
 
     The `Results` pane will display the progress and intermediary results of the evaluation.
     Use the `Select an experiment` dropdown menu to select `c971231`.
-    This pane will now be updated with the progress and results of the `cc971231` bug evaluation.
+    This pane will now be updated with the progress and results of the `c971231` bug evaluation.
 
 6. **Let loose the BugHog!**
 
@@ -123,7 +123,7 @@ _A few moments later..._
 
 Welcome back!
 If all went well, you should see that at least 25 experiments are finished in the `Results` pane.
-Click the yellow button to give BugHog a graceful pat on the back.
+Click the yellow button `Stop gracefully` to give BugHog a pat on the back.
 This will make it finish the ongoing experiments and stop further tracking (this can take a minute).
 
 Interestingly, it appears our bug was resurrected in the past!
@@ -136,8 +136,7 @@ Fortunately, it was fixed for a second and final time around version 91.
 
 ## Using BugHog for targeted tracking
 
-Alright, BugHog has helped us to better understand the lifecycle of our bug, as the reporter of the bug also indicated.
-But there's more to discover!
+Alright, BugHog has helped us to better understand the lifecycle of our bug, but there's more to discover!
 What about its origins?
 What change to the code base actually introduced this particular bug, for both its first and second introduction?
 We can request BugHog to focus on these parts of the lifecycle.
