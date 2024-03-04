@@ -34,12 +34,16 @@ These commands will set you up:
 git clone https://github.com/DistriNet/BugHog.git BugHog  # Clone repository
 cd BugHog
 docker compose pull core web worker                       # Download images
-docker compose up -d core web                             # Run BugHog
+docker compose up -d                                      # Run BugHog
 ```
+
+> :warning: If you're using WSL on Windows, it's important to clone the repository on the WSL file system.
 
 If all goes well, after a few minutes, you should be able to access BugHog's user interface by surfing to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> with your preferred browser.
 While BugHog will work out of the box, some aspects can be configured in more detail if desired.
 For now, we will use its default setup.
+
+If something goes wrong, check out the [Troubleshooting](https://github.com/DistriNet/BugHog?tab=readme-ov-file#troubleshooting) section for help.
 
 
 ## Using BugHog for a general analysis
