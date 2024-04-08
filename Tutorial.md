@@ -72,48 +72,41 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
 
 > :bulb: If at any point you are not sure what something means, you can hoover over the little info signs in the UI and BugHog will try to explain it.
 
-1. **Select the bug**
+1. **Select the browser**
 
-    First, select the bug that we want to trace by clicking the `Project` dropdown menu in the top-left corner and then selecting `CSP`.
-    This action will populate the `Experiments` pane with all available experiments of the CSP category.
-    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug's id), and tick its box to indicate that this experiment should be included in the evaluation.
-    Now BugHog knows which bug we want to track.
-
-2. **Select the browser**
-
-    Next, we will indicate which browser we want to evaluate.
+    First, we will indicate which browser we want to evaluate.
     Currently, BugHog supports Chromium and Firefox.
-    Since it's a Chromium bug, let's choose Chromium for now; click the `Browser` dropdown menu in the top-left corner and select `Chromium`.
+    Since it's a Chromium bug, let's choose Chromium for now; check `chromium` in the `Browser` pane.
 
 3. **Select the history segment to be evaluated**
 
     How far do we want to go back in time?
     And do we want to evaluate recent browser versions as well?
-    Let's keep it straightforward and run our evaluation from the very first binary that supports CSP until a very recent binary.
-    You can configure this in the `Evaluation range` pane by filling in the `Lower rev nb` and `Upper rev nb` fields with 165317 and 1251189 respectively.
+    Let's keep it straightforward and run our evaluation for all supported binaries, which is the default setting.
 
-    This range roughly represents all Chromium binaries between version 25 and 123, encompassing over a decade of browser development and reaching back to binaries released in the year 2012. 
+    This range off Chromium binaries encompasses over a decade of browser development and reaches back to binaries released in the year 2012. 
     So, in a way, you could consider BugHog as a time-traveling hog tracing bugs throughout history.
     That sounds like a query for a generative AI image!
 
-4. **Select the level of concurrency.**
+3. **Select the bug**
 
-    In the `Evaluation settings` pane, you'll notice that you can specify the number of parallel containers.
-    This determines how many containers are allowed to run concurrently; the more containers, the faster the evaluation will progress.
-    By default, 8 concurrent containers will be running, but you may want to scale this down depending on your hardware.
-    A good rule of thumb is to assign as many concurrent containers as the number of CPU cores you can spare.
+    Next, select the bug that we want to trace by selecting the `CSP` project in the `Experiments` pane, pupulating it with all available experiments of the CSP category.
+    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug's id), and tick its box to indicate that this experiment should be included in the evaluation.
+    Now BugHog knows which bug we want to track.
 
-5. **Select which experiment to follow**
+4. **Select which experiment to follow**
 
     The `Results` pane will display the progress and intermediary results of the evaluation.
     Use the `Select an experiment` dropdown menu to select `c971231`.
     This pane will now be updated with the progress and results of the `c971231` bug evaluation.
 
-6. **Let loose the BugHog!**
+5. **Let loose the BugHog!**
 
-    As you can see, there are plenty of other configuration options, but for this adventure, we'll stick to the basics.
     Simply press the big ol' green start button to begin trackin'!
     Once clicked, you should notice that this green button eventually makes way for a yellow and red button, and that the `Status` indicates that BugHog is running.
+
+
+> :bulb: We did not consider the `Advanced options` pane, where more detailed settings can be modified. This will be explained in a future tutorial!
 
 
 ### Analyzing our results
