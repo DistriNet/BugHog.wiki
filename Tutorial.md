@@ -1,5 +1,3 @@
-# Introduction
-
 Whether you're a seasoned bug hunter or just starting out, this tutorial will make sure you get a hold of the BugHog basics.
 At the end, you will have utilized BugHog to identify the lifecycle of a publicly disclosed bug, by leveraging its _proof of concept_ in more than 100 automated experiments.
 
