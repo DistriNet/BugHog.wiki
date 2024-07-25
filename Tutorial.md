@@ -1,12 +1,12 @@
-Whether you're a seasoned bug hunter or just starting out, this tutorial will make sure you get a hold of the BugHog basics.
+Whether you're a seasoned bug hunter or just starting out, this tutorial will make sure you get a hold of the **BugHog basics**.
 At the end, you will have utilized BugHog to identify the lifecycle of a publicly disclosed bug, by leveraging its _proof of concept_ in more than 100 automated experiments.
 
-Before we set out on our 30-minute adventure, make sure you have access to the following **prerequisites**:
+Before we set out on our **30-minute adventure**, make sure you have access to the following **prerequisites**:
 - Docker installation
 - Internet connection
 
 
-# Adventure time!
+# Adventure time! 🚀
 
 As you explore the world of web browser, you stumble upon this intriguing artifact - a [dead bug](https://bugs.chromium.org/p/chromium/issues/detail?id=971231) in Chromium.
 I say _dead_ because this particular bug has been fixed according to the linked bug report.
@@ -22,7 +22,7 @@ So move aside Pumba, we now have our own bug-obsessed hog to relieve us of our w
 Let the adventure commence!
 
 
-## Obtaining BugHog
+## Obtaining BugHog 🐗
 
 First, let's summon _the BugHog_.
 The fastest way is cloning this repository and downloading the pre-built Docker images.
@@ -31,20 +31,24 @@ These commands will set you up:
 ```bash
 git clone https://github.com/DistriNet/BugHog.git BugHog  # Clone repository
 cd BugHog
-docker compose pull core web worker                       # Download images
-docker compose up -d                                      # Run BugHog
+./scripts/pull.sh   # Download images
+./scripts/start.sh  # Run BugHog
 ```
 
-> :warning: If you're using WSL on Windows, it's important to clone the repository on the WSL file system.
+> [!NOTE]
+> If you're using WSL on Windows, it's important to clone the repository on the WSL file system.
 
-If all goes well, after a few minutes, you should be able to access BugHog's user interface by surfing to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> with your preferred browser.
+If all goes well, after a few minutes, you should be able to access BugHog's user interface by surfing to <a href="http://localhost:80" target="_blank">http://localhost:80</a> with your preferred browser.
 While BugHog will work out of the box, some aspects can be configured in more detail if desired.
 For now, we will use its default setup.
 
-If something goes wrong, check out the [Troubleshooting](https://github.com/DistriNet/BugHog?tab=readme-ov-file#troubleshooting) section for help.
+> [!NOTE]
+> If you're hosting BugHog on a remote server, use its IP or domain instead of `localhost`.
+
+If something goes wrong, check out the [Troubleshooting](https://github.com/DistriNet/BugHog/blob/main/docs/SUPPORT.md) section for help.
 
 
-## Using BugHog for a general analysis
+## Using BugHog for a general analysis 🔬
 
 Let's start simple: first, we just want to get a general idea of [our dead bug](https://bugs.chromium.org/p/chromium/issues/detail?id=971231)'s lifecycle!
 
@@ -58,7 +62,9 @@ Indeed, our bug report does exactly this, but still, every bug that is to be eva
 To save you valuable time, this has already been done beforehand; this particular bug has been integrated by the files in [this folder](https://github.com/DistriNet/BugHog/tree/main/experiments/pages/CSP/c971231).
 As you can see, it contains the web page that reproduces the bug, based on the report's PoC.
 
-> :bulb: Further details on integrating PoCs can be found [here](https://github.com/DistriNet/BugHog-web/blob/main/experiments/README.md), however, this is not required for completing this tutorial.
+> [!NOTE]
+> BugHog allows adding new experiments through its web UI since `v2.2.0`.
+> However, more information about the underlying file structure can be found [here](https://github.com/DistriNet/BugHog/blob/main/experiments/README.md).
 
 
 ### Bisecting the bug
@@ -66,9 +72,10 @@ As you can see, it contains the web page that reproduces the bug, based on the r
 Now that we're sure BugHog is familiar with the bug, it's almost time to unleash it!
 We just have to give it a bit more guidance and off we go!
 
-The user interface presented at [http://localhost:5000](http://localhost:5000) might look a bit overwhelming at first, but for this adventure, we'll only need part of its functionalities.
+The user interface presented at [http://localhost:80](http://localhost:80) might look a bit overwhelming at first, but for this adventure, we'll only need part of its functionalities.
 
-> :bulb: If at any point you are not sure what something means, you can hoover over the little info signs in the UI and BugHog will try to explain it.
+> [!TIP]
+> If at any point you are not sure what something means, you can hoover over the info signs in the web UI.
 
 1. **Select the browser**
 
@@ -76,11 +83,11 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
     Currently, BugHog supports Chromium and Firefox.
     Since it's a Chromium bug, let's choose Chromium for now; check `chromium` in the `Browser` pane.
 
-3. **Select the history segment to be evaluated**
+3. **Select the history segment**
 
     How far do we want to go back in time?
-    And do we want to evaluate recent browser versions as well?
-    Let's keep it straightforward and run our evaluation for all supported binaries, which is the default setting.
+    And do we want to only evaluate release binaries or even the revision binaries in between?
+    Let's keep it straightforward and run our evaluation for all supported release binaries, which is the default setting (you don't have to change anything here).
 
     This range off Chromium binaries encompasses over a decade of browser development and reaches back to binaries released in the year 2012. 
     So, in a way, you could consider BugHog as a time-traveling hog tracing bugs throughout history.
@@ -88,51 +95,66 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
 
 3. **Select the bug**
 
-    Next, select the bug that we want to trace by selecting the `CSP` project in the `Experiments` pane, pupulating it with all available experiments of the CSP category.
-    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug's id), and tick its box to indicate that this experiment should be included in the evaluation.
+    Next, select the bug that we want to trace by selecting the `CSP` project in the `Experiments` pane.
+    Locate our bug in the list, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug's id), and tick its box to indicate that this experiment should be included in the evaluation.
     Now BugHog knows which bug we want to track.
+
+> [!TIP]
+> You can edit every experiment through the web UI by clicking the edit symbol of an experiment.
+> This is not required in this tutorial, though.
 
 4. **Select which experiment to follow**
 
     The `Results` pane will display the progress and intermediary results of the evaluation.
-    Use the `Select an experiment` dropdown menu to select `c971231`.
+    Use the dropdown menu to select `c971231`.
     This pane will now be updated with the progress and results of the `c971231` bug evaluation.
 
 5. **Let loose the BugHog!**
 
     Simply press the big ol' green start button to begin trackin'!
-    Once clicked, you should notice that this green button eventually makes way for a yellow and red button, and that the `Status` indicates that BugHog is running.
+    Once clicked, you should notice that this green button makes way for a yellow and red button, and that the `Status` indicates that BugHog is running.
 
 
-> :bulb: We did not consider the `Advanced options` pane, where more detailed settings can be modified. This will be explained in a future tutorial!
+> [!NOTE]
+> We did not consider the `Advanced options` pane, where more detailed settings can be modified.
+> This will be explained in a future tutorial!
 
 
 ### Analyzing our results
 
 You'll be able to track the pinpointing progress throughout the evaluation by monitoring the `Results` pane. 
 Here, you'll see the number of experiments displayed, as well as a Gantt chart.
-For now, let's leave BugHog to it and return when about 25 experiments are finished.
-This should take around 6 minutes if you're running BugHog with 8 parallel containers.
+Let's return in 5 minutes, this should give BugHog time to conduct around 25 experiments when running with 8 parallel containers.
+Allow for a bit more time when running with less.
 
 _A few moments later..._
 
 Welcome back!
-If all went well, you should see that at least 25 experiments are finished in the `Results` pane.
+If all went well, you should see that around 25 green squares have turned up the Gantt chart of the `Results` pane.
 Click the yellow button `Stop gracefully` to give BugHog a pat on the back.
 This will make it finish the ongoing experiments and stop further tracking (this can take a minute).
 
-Interestingly, it appears our bug was resurrected in the past!
-Initially, it seemed to have been introduced around version 40 (hover over the first dot on the `Reproduced` line to verify this), and it was fixed around version 63 (verify this by hoovering over the first dot on the `Not reproduced` line thereafter).
-However, around version 74, approximately one and a half years later, it was reintroduced!
-In other words, the code base regressed, making this bug a regression bug.
-This regression impacted the browser for about two years!
-Fortunately, it was fixed for a second and final time around version 91.
+Every green square represents a release binary that has been evaluated against the selected experiment.
+The table below represents the binary segment identified by BugHog.
+While not all binaries may have been evaluated, check whether your results comply with the segments in the table.
+
+| Binary segment | Context |
+|-|-|
+| `v20` - `v25` | 🚫 These binaries do not support CSP yet, so our experiment's CSP header is ignored. This was demonstrated for explanatory purposes in this tutorial, but you can avoid evaluating _out-of-scope_ binaries by adjusting the `Browser version range` slider to the required range. |
+| `v26` - `v39` | ✅ The binaries in this segment correctly handle our experiment; the PoC is not reproduced. |
+| `v40` - `v62` | 🐛 Our PoC is reproduced in all these releases. This should not have happened, and as such, this is a bug! |
+| `v63` - `v73` | ✅ The bug has been fixed in this release range. |
+| `v74` - `v91` | 🐛 Damn it! The bug is again affecting release binaries! |
+| `v92` - ... | ✅ And the bug has been fixed again! |
+
+As you can see, the bug was introduced, fixed, reintroduced and eventually fixed again.
+The reintroduction even affected multiple release versions, accounting for about two years!
 
 
 ## Using BugHog for targeted tracking
 
 Alright, BugHog has helped us to better understand the lifecycle of our bug, but there's more to discover!
-What about its origins?
+What about its true origins?
 What change to the code base actually introduced this particular bug, for both its first and second introduction?
 We can request BugHog to focus on these parts of the lifecycle.
 
