@@ -180,21 +180,31 @@ Similarly, we will slide the upper bound to `v92`, after which version the bug s
 Perfect! Now let's click the green start button again and give BugHog 15 minutes to do its thing.
 
 > [!NOTE]
-> By default, BugHog first evaluates 100 binaries within the selected version range in a uniform manner (i.e., 
+> By default, BugHog first evaluates 100 binaries within the selected version range in a uniform binary sequence.
+> Only after the first 100 evaluations, BugHog then starts focusing on the shifts in reproducibility.
+> Here, binary search is used to try and identify code changes or code change ranges where the bug was introduced.
 
 
 ### Analyzing our results
 
-BugHog isn't finished yet, but it should have successfully pinpointed the initial bug introduction.
-You have the option to stop the evaluation by clicking the yellow button again, or you can allow it to continue.
-BugHog will automatically stop once all introductions and fixes are identified to the fullest extent possible, depending on the availability of public revision binaries.
+Feel free to hit the `Stop gracefully` button again if BugHog hasn't finished yet after 15 minutes.
+Now, you should be able to see new blue dots next to the green squares.
+You've guessed it: while the green squares represent (approximations of) release versions, the blue dots represent code revisions.
 
-Now, let's delve into the intriguing part: the Gantt chart reveals additional experiment dots.
-We'll focus on the first change in reproducibility, which occurs around the experiment dots of version 39.
-You can zoom into this region on the Gantt chart by scrolling, where you'll discover that the bug was introduced specifically with code revision 294410.
+> [!TIP]
+> Should the Gantt chart get a bit crowded, navigating it by dragging and scrolling might clear up things.
+
+Normally, BugHog should have already identified the code revision that introduced our bug for the first time.
+By zooming in between `v39` and `v40`, you'll see a bunch of blue dots.
+Here, the first dot where the bug shifts to `Reproducible` is the actual revision that caused the bug.
+By hoovering over this dot, the Gantt chart should display the following information:
+
+| Revision Number | Browser Version |
+|-|-|
+| 294410 | 39 |
+
 Since the Chromium source code is publicly available, we can delve deeper into this revision.
-The commit meta-data is available [here](https://crrev.com/294410).
-
+By clicking the blue dot, the public revision information page will be opened in a new tab.
 This revision marks what's known as a "Blink roll," where an update of the underlying browser engine Blink is integrated into the Chromium code base.
 So, it seems the bug stems from a change in the Blink source code.
 
@@ -205,9 +215,9 @@ Here, the core functionality of CSP has been modified to address a vulnerability
 As such, we've found out that our bug has been introduced by developers trying to fix another vulnerability!
 
 
-# Concluding the adventure
+# Concluding the adventure :tada:
 
-Congratulations! :tada:
+Congratulations!
 
 You have successfully bisected the introduction of a bug!
 
