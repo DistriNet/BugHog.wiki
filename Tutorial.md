@@ -124,19 +124,19 @@ The user interface presented at [http://localhost:80](http://localhost:80) might
 
 You'll be able to track the pinpointing progress throughout the evaluation by monitoring the `Results` pane. 
 Here, you'll see the number of experiments displayed, as well as a Gantt chart.
-Let's return in 5 minutes, this should give BugHog time to conduct around 25 experiments when running with 8 parallel containers.
+Let's return in 5 minutes, this should give BugHog time to conduct at least 35 experiments when running with 8 parallel containers.
 Allow for a bit more time when running with less.
 
 _A few moments later..._
 
 Welcome back!
-If all went well, you should see that around 25 green squares have turned up the Gantt chart of the `Results` pane.
+If all went well, you should see that more or less 35 green squares have turned up the Gantt chart of the `Results` pane.
 Click the yellow button `Stop gracefully` to give BugHog a pat on the back.
 This will make it finish the ongoing experiments and stop further tracking (this can take a minute).
 
 Every green square represents a release binary that has been evaluated against the selected experiment.
 The table below represents all binary segments identified by BugHog.
-While not all binaries may have been evaluated in your BugHog session, check whether your results fit into the segments displayed in this table.
+While not all binaries may have been evaluated in your BugHog session yet, check whether your results fit into the segments displayed in this table.
 
 | Binary segment | Context |
 |-|-|
@@ -147,72 +147,73 @@ While not all binaries may have been evaluated in your BugHog session, check whe
 | `v74 - v91` | 🐛 Damn it! The bug is again affecting release binaries! |
 | `v92 - ...` | ✅ And the bug has been fixed again! |
 
-As you can see, the bug was introduced, fixed, reintroduced and eventually fixed again.
+As you can see, our bug was introduced, fixed, reintroduced and eventually fixed again.
 The reintroduction even affected multiple release versions, accounting for about two years of exposure!
-But what can we learn more?
+So, what else can we learn from this?
 
 
 ## Using BugHog for targeted tracking :dart:
 
-Alright, BugHog has helped us to better understand the lifecycle of our bug, but there's more to discover!
+Alright, BugHog has helped us understand our bug's lifecycle better, but there's more to uncover!
 What about its true origins?
-What change to the code base actually introduced this particular bug, for both its first and second introduction?
+What changes to the code base introduced this bug the first and second time?
 We can use BugHog to zoom in on these parts of the lifecycle.
 
 
 ### Deep search
 
-In the previous part of this adventure, we did not unleash the full power of BugHog; we only considered binary releases.
-However, this is going to change now, by a single click of the mouse!
-Go ahead and tick the `Deep search` box in the `Browser version range` pane!
+In the previous part of this adventure, we didn't unleash the full power of BugHog; we only looked at binary releases.
+But that's about to change with just a single click!
+Go ahead and tick the `Deep search` box in the `Browser version range` pane.
 
-This option will make BugHog consider revision binaries as well, making it possible to search for bug introductions on the level of individual commits in the browser's version control system (e.g., Git for Chrome, Mercurial for Firefox).
+This option will make BugHog consider revision binaries too, enabling us to search for bug introductions at the level of individual commits in the browser's version control system (like Git for Chrome or Mercurial for Firefox).
 
-Now, let's first shorten our evaluation range to save some CPU cycles.
-Since our preliminary results indicated that our bug was introduced for the first time in between `v39` and `v40`, let's slide the lower bound tot `v39`.
-Similarly, we will slide the upper bound to `v92`, after which version the bug seems to be fixed.
+Now, let's shorten our evaluation range to save some CPU cycles.
+Our preliminary results indicated that the bug was first introduced between `v39` and `v40`, so we'll set the lower bound to `v39`.
+Similarly, we'll set the upper bound to `v74`, after which the bug seems to have reappeared.
 
 > [!TIP]
-> While is seems straightforward to ignore the outer version ranges here, it could still be interesting to perform a deep search over the full version range.
-> For instance, bugs are sometimes introduced and fixed in between two release versions.
-> If this would be the case in between `v35` and `v36`, we would miss that now.
+> While it seems straightforward to ignore the outer version ranges here, it might still be useful to perform a deep search over the full version range.
+> Bugs can sometimes be introduced and fixed between two release versions.
+> If this happened between `v35` and `v36`, for instance, we would miss it now.
 
 Perfect! Now let's click the green start button again and give BugHog 15 minutes to do its thing.
 
 > [!NOTE]
 > By default, BugHog first evaluates 100 binaries within the selected version range in a uniform binary sequence.
-> Only after the first 100 evaluations, BugHog then starts focusing on the shifts in reproducibility.
-> Here, binary search is used to try and identify code changes or code change ranges where the bug was introduced.
+> After the first these evaluations, BugHog starts focusing on the shifts in reproducibility.
+> It then uses binary search to identify code changes or code change ranges where the bug was introduced.
 
 
-### Analyzing our results
+### Analyzing the results
 
-Feel free to hit the `Stop gracefully` button again if BugHog hasn't finished yet after 15 minutes.
-Now, you should be able to see new blue dots next to the green squares.
+Feel free to hit the `Stop gracefully` button again if BugHog hasn't finished after 15 minutes.
+
+Now, you should see new blue dots next to the green squares in the Gantt chart.
 You've guessed it: while the green squares represent (approximations of) release versions, the blue dots represent code revisions.
 
 > [!TIP]
-> Should the Gantt chart get a bit crowded, navigating it by dragging and scrolling might clear up things.
+> If the Gantt chart gets a bit crowded, try navigating it by dragging and scrolling to clear things up.
 
 Normally, BugHog should have already identified the code revision that introduced our bug for the first time.
 By zooming in between `v39` and `v40`, you'll see a bunch of blue dots.
-Here, the first dot where the bug shifts to `Reproducible` is the actual revision that caused the bug.
-By hoovering over this dot, the Gantt chart should display the following information:
+The first dot where the bug shifts to `Reproducible` is the actual revision that caused the bug.
+By hovering over this dot, the Gantt chart should display the following information:
 
 | Revision Number | Browser Version |
 |-|-|
 | 294410 | 39 |
 
-Since the Chromium source code is publicly available, we can delve deeper into this revision.
-By clicking the blue dot, the public revision information page will be opened in a new tab.
-This revision marks what's known as a "Blink roll," where an update of the underlying browser engine Blink is integrated into the Chromium code base.
+Since the Chromium source code is publicly available, we can dive deeper into this revision.
+Clicking the blue dot will open the public revision information page in a new tab.
+This revision represents a "Blink roll", where an update to the underlying browser engine Blink is integrated into the Chromium code base.
 So, it seems the bug stems from a change in the Blink source code.
 
-Let's investigate further by clicking on the first link in the commit message, leading us to the exact set of code changes included in this Blink update.
-Reviewing the commit message titles, we find two commits relevant to CSP code, but the lower one is the one we're interested in.
-Here, the core functionality of CSP has been modified to address a vulnerability mentioned in [bug 411600](https://bugs.chromium.org/p/chromium/issues/detail?id=411600), which is referenced in the revision message.
+Let's investigate further by clicking on the first link in the commit message, which will take us to the exact set of code changes included in this Blink update.
+Reviewing the commit message titles, we find two commits related to CSP code, but the one lower down is the one we're interested in.
+This commit modifies core CSP functionality to address a vulnerability mentioned in [bug 411600](https://bugs.chromium.org/p/chromium/issues/detail?id=411600), which is referenced in the revision message.
 
-As such, we've found out that our bug has been introduced by developers trying to fix another vulnerability!
+As such, we’ve discovered that our bug was introduced by developers working to fix another vulnerability!
 
 
 # Concluding the adventure :tada:
@@ -228,11 +229,8 @@ What did we learn by pinpointing thus far?
 
 If you're interested in discovering how the bug was reintroduced, feel free to continue pinpointing!
 Or maybe you want to find out whether this bug also affect(ed) Firefox?
-There seems to be no public report describing this bug on their bug reporting platform, but who knows? :eyes:
+There seems to be no public report describing this bug on Firefox's bug reporting platform, but who knows? :eyes:
 
-You can simply find out by running the evaluation again for Firefox.
-Be sure to change the evaluated browser in the dropdown menu at the top of the page and to also change the evaluation range.
-To evaluate Firefox's complete development history of CSP, use a revision range of 144546 to 761991.
 Note, however, that exact pinpointing of bug lifecycles in Firefox may pose more challenges, because of the limited availability of revision binaries.
 This is solved by building the missing binaries yourself and providing them to BugHog, which will be covered in another tutorial.
 
@@ -241,7 +239,7 @@ While this tutorial ends here, you can always [leave a message](https://github.c
 Lastly, whenever you want to stop BugHog entirely, use the following command inside its project folder:
 
 ```bash
-docker compose down
+./scripts/stop.sh
 ```
 
 Happy hogging! :bug: :boar:
