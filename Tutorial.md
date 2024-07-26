@@ -135,46 +135,52 @@ Click the yellow button `Stop gracefully` to give BugHog a pat on the back.
 This will make it finish the ongoing experiments and stop further tracking (this can take a minute).
 
 Every green square represents a release binary that has been evaluated against the selected experiment.
-The table below represents the binary segment identified by BugHog.
-While not all binaries may have been evaluated, check whether your results comply with the segments in the table.
+The table below represents all binary segments identified by BugHog.
+While not all binaries may have been evaluated in your BugHog session, check whether your results fit into the segments displayed in this table.
 
 | Binary segment | Context |
 |-|-|
-| `v20` - `v25` | 🚫 These binaries do not support CSP yet, so our experiment's CSP header is ignored. This was demonstrated for explanatory purposes in this tutorial, but you can avoid evaluating _out-of-scope_ binaries by adjusting the `Browser version range` slider to the required range. |
-| `v26` - `v39` | ✅ The binaries in this segment correctly handle our experiment; the PoC is not reproduced. |
-| `v40` - `v62` | 🐛 Our PoC is reproduced in all these releases. This should not have happened, and as such, this is a bug! |
-| `v63` - `v73` | ✅ The bug has been fixed in this release range. |
-| `v74` - `v91` | 🐛 Damn it! The bug is again affecting release binaries! |
-| `v92` - ... | ✅ And the bug has been fixed again! |
+| `v20 - v25` | 🚫 These binaries do not support CSP yet, so our experiment's CSP header is ignored. This was demonstrated for explanatory purposes in this tutorial, but you can avoid evaluating _out-of-scope_ binaries by adjusting the `Browser version range` slider to the required range. |
+| `v26 - v39` | ✅ The binaries in this segment correctly handle our experiment; the PoC is not reproduced. |
+| `v40 - v62` | 🐛 Our PoC is reproduced in all these releases. This should not have happened, and as such, this is a bug! |
+| `v63 - v73` | ✅ The bug has been fixed in this release range. |
+| `v74 - v91` | 🐛 Damn it! The bug is again affecting release binaries! |
+| `v92 - ...` | ✅ And the bug has been fixed again! |
 
 As you can see, the bug was introduced, fixed, reintroduced and eventually fixed again.
-The reintroduction even affected multiple release versions, accounting for about two years!
+The reintroduction even affected multiple release versions, accounting for about two years of exposure!
+But what can we learn more?
 
 
-## Using BugHog for targeted tracking
+## Using BugHog for targeted tracking :dart:
 
 Alright, BugHog has helped us to better understand the lifecycle of our bug, but there's more to discover!
 What about its true origins?
 What change to the code base actually introduced this particular bug, for both its first and second introduction?
-We can request BugHog to focus on these parts of the lifecycle.
+We can use BugHog to zoom in on these parts of the lifecycle.
 
 
-### Changing search strategy
+### Deep search
 
-In the previous part of this adventure, we used the default option in the `Search strategy` pane: binary sequence.
-Here, BugHog is instructed to just run experiments over the whole browser revision range in a uniform manner.
-As you can notice from the Gantt chart, all experiment dots are quite evenly distributed.
+In the previous part of this adventure, we did not unleash the full power of BugHog; we only considered binary releases.
+However, this is going to change now, by a single click of the mouse!
+Go ahead and tick the `Deep search` box in the `Browser version range` pane!
 
-This time, we will choose the `Composite search` option.
-Essentially, BugHog will first do a general sweep until the `Sequence limit` is reached.
-Then, it will start to focus on all parts of the lifecycle where the reproducibility of our bug changes.
+This option will make BugHog consider revision binaries as well, making it possible to search for bug introductions on the level of individual commits in the browser's version control system (e.g., Git for Chrome, Mercurial for Firefox).
 
-To run this new evaluation session, select `Composite search`, indicate a `Sequence limit` of 50 and click the green start button.
-All other fields should remain the same.
-Don't worry, BugHog will skip all binaries that have been evaluated in the past run, so no CPU cycles will be wasted!
-Let's give BugHog 15 minutes and then let's proceed to the next segment of our adventure.
+Now, let's first shorten our evaluation range to save some CPU cycles.
+Since our preliminary results indicated that our bug was introduced for the first time in between `v39` and `v40`, let's slide the lower bound tot `v39`.
+Similarly, we will slide the upper bound to `v92`, after which version the bug seems to be fixed.
 
-> :bulb: Again, you'll need more time if you've selected less than 8 parallel containers!
+> [!TIP]
+> While is seems straightforward to ignore the outer version ranges here, it could still be interesting to perform a deep search over the full version range.
+> For instance, bugs are sometimes introduced and fixed in between two release versions.
+> If this would be the case in between `v35` and `v36`, we would miss that now.
+
+Perfect! Now let's click the green start button again and give BugHog 15 minutes to do its thing.
+
+> [!NOTE]
+> By default, BugHog first evaluates 100 binaries within the selected version range in a uniform manner (i.e., 
 
 
 ### Analyzing our results
