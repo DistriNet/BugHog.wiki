@@ -116,8 +116,8 @@ The user interface presented at [http://localhost:80](http://localhost:80) might
 
 
 > [!NOTE]
-> We did not consider the `Advanced options` pane, where more detailed settings can be modified.
-> This will be explained in a future tutorial!
+> We did not consider the `Advanced options` pane at the bottom, where more detailed settings can be modified.
+> You can find more information about all options by hoovering over the information signs.
 
 
 ### Analyzing our results
@@ -170,7 +170,7 @@ This option will make BugHog consider revision binaries too, enabling us to sear
 
 Now, let's shorten our evaluation range to save some CPU cycles.
 Our preliminary results indicated that the bug was first introduced between `v39` and `v40`, so we'll set the lower bound to `v39`.
-Similarly, we'll set the upper bound to `v74`, after which the bug seems to have reappeared.
+Similarly, we'll set the upper bound to `v91`, after which the bug seems to have been fixed.
 
 > [!TIP]
 > While it seems straightforward to ignore the outer version ranges here, it might still be useful to perform a deep search over the full version range.
@@ -180,9 +180,9 @@ Similarly, we'll set the upper bound to `v74`, after which the bug seems to have
 Perfect! Now let's click the green start button again and give BugHog 15 minutes to do its thing.
 
 > [!NOTE]
-> By default, BugHog first evaluates 100 binaries within the selected version range in a uniform binary sequence.
-> After the first these evaluations, BugHog starts focusing on the shifts in reproducibility.
-> It then uses binary search to identify code changes or code change ranges where the bug was introduced.
+> By default, BugHog first evaluates 50 binaries within the selected version range in a uniform binary sequence.
+> After this initial sequence, BugHog starts focusing on shifts in reproducibility, using binary search to identify the code changes or ranges where the bug was introduced.
+> Increasing the `Sequence limit` in the `Advanced options` pane can make your evaluation more thorough.
 
 
 ### Analyzing the results
