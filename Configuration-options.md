@@ -1,36 +1,50 @@
-# Using your own MongoDB
+# `./config/.env`
+
+You can adjust various BugHog configuration settings by creating this file.
+Simply copy `./config/.env.example` to `./config/.env` and fill in your desired configuration.
+
+Be sure to:
+- comment all unused configuration variables.
+- restart BugHog (`./scripts/start.sh`) after every change.
+
+
+## Using your own MongoDB
 
 By default, BugHog uses a MongoDB container to store data.
 This data is persisted in the `./database` folder.
 
-If you prefer storing data in your own MongoDB instance, follow these steps:
+If you prefer storing data in your own MongoDB instance, fill in the following environment variables:
+- `BCI_MONGO_HOST`
+- `BCI_MONGO_USERNAME`
+- `BCI_MONGO_DATABASE`
+- `BCI_MONGO_PASSWORD`
 
-1. Create a `./config/.env` file from `./config/.env.example` and fill in the missing database values.
 
-2. (Re)start BugHog:
+## Using binary caching
 
-    ```bash
-    ./scripts/start.sh
-    ```
+Caching binaries in between evaluations can save you some bandwidth, since a binary is downloaded at the start of each experiment.
+By default, BugHog doesn't cache any binaries.
+
+However, this can be activated by setting `BCI_BINARY_CACHE_LIMIT`.
+This variable indicates how many binaries are allowed to be cached in MongoDB.
+
+> [!NOTE]
+> Version release binaries are given priority and are never evicted, as they are the most likely to be reused for evaluation.
+> Commit or revision binaries, on the other hand, are evicted based on their usage frequency, with the least frequently used binaries being evicted first.
 
 
 # Using a previous BugHog release
 
 You can run previous release versions of BugHog.
 
+
 ## Pulling pre-built images
 
-Simply modify the `BUGHOG_VERSION` variable in the `./.env` file accordingly and execute the pull command again before running.
+Simply run `docker compose up` with the `BUGHOG_VERSION` variable.
 
-For example, for `v2.1.1` modify the `./.env` file:
+For example, for `v2.1.1`:
 ```bash
-BUGHOG_VERSION=v2.1.1
-```
-
-And execute:
-```bash
-./scripts/pull.sh
-./scripts/start.sh
+BUGHOG_VERSION=v2.1.1 docker compose up
 ```
 
 
