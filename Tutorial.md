@@ -9,8 +9,8 @@ Before we set out on our **30-minute adventure**, make sure you have access to t
 # Adventure time! 🚀
 
 As you explore the world of web browser, you stumble upon this intriguing artifact - a [dead bug](https://bugs.chromium.org/p/chromium/issues/detail?id=971231) in Chromium.
-I say _dead_ because this particular bug has been fixed according to the linked bug report.
-Moreover, it's juicy, since the reporter was awarded a bug bounty of $1000!
+I say _dead_, because this particular bug has been fixed according to the linked bug report.
+Moreover it's juicy, as the reporter was awarded a bug bounty of $1000!
 Such bounties are not uncommon when bugs impact security policies, as is the case here, given that this bug acts as a bypass for the Content Security Policy (CSP).
 This piques the curiosity of your inner entomologist, making your mind grind on some very essential questions.
 
@@ -29,10 +29,10 @@ The fastest way is cloning this repository and downloading the pre-built Docker 
 These commands will set you up:
 
 ```bash
-git clone https://github.com/DistriNet/BugHog.git BugHog  # Clone repository
+git clone https://github.com/DistriNet/BugHog.git  # Clone repository
 cd BugHog
 ./scripts/pull.sh   # Download images
-./scripts/start.sh  # Run BugHog
+./scripts/start.sh  # Start BugHog
 ```
 
 > [!NOTE]
@@ -75,11 +75,18 @@ We just have to give it a bit more guidance and off we go!
 The user interface presented at [http://localhost:80](http://localhost:80) might look a bit overwhelming at first, but for this adventure, we'll only need part of its functionalities.
 
 > [!TIP]
-> If at any point you are not sure what something means, you can hoover over the info signs in the web UI.
+> If at any point you are not sure what something means, you can hover over the info signs in the web UI.
 
 1. **Select the browser**
 
-    First, we will indicate which browser we want to evaluate.
+    First select the bug that we want to trace, by clicking the `Project` dropdown menu in the top-left corner and then selecting `CSP`.
+    This action will populate the `Experiments` pane with all available experiments of the CSP category.
+    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug id), and tick its box to indicate that this experiment should be included in the evaluation.
+    Now BugHog knows which bug we want to track.
+
+2. **Select the browser**
+
+    Next, we will indicate which browser we want to evaluate.
     Currently, BugHog supports Chromium and Firefox.
     Since it's a Chromium bug, let's choose Chromium for now; check `chromium` in the `Browser` pane.
 
@@ -89,7 +96,7 @@ The user interface presented at [http://localhost:80](http://localhost:80) might
     And do we want to only evaluate release binaries or even the revision binaries in between?
     Let's keep it straightforward and run our evaluation for all supported release binaries, which is the default setting (you don't have to change anything here).
 
-    This range off Chromium binaries encompasses over a decade of browser development and reaches back to binaries released in the year 2012. 
+    This range off Chromium binaries encompasses over a decade of browser development and reaches back to binaries released in the year 2012.
     So, in a way, you could consider BugHog as a time-traveling hog tracing bugs throughout history.
     That sounds like a query for a generative AI image!
 
@@ -106,8 +113,8 @@ The user interface presented at [http://localhost:80](http://localhost:80) might
 4. **Select which experiment to follow**
 
     The `Results` pane will display the progress and intermediary results of the evaluation.
-    Use the dropdown menu to select `c971231`.
-    This pane will now be updated with the progress and results of the `c971231` bug evaluation.
+    Use the `Select an experiment` dropdown menu to select `c971231`.
+    The information in this pane will now be updated based on the progress and results of this experiment.
 
 5. **Let loose the BugHog!**
 
@@ -122,7 +129,7 @@ The user interface presented at [http://localhost:80](http://localhost:80) might
 
 ### Analyzing our results
 
-You'll be able to track the pinpointing progress throughout the evaluation by monitoring the `Results` pane. 
+You'll be able to track the pinpointing progress throughout the evaluation by monitoring the `Results` pane.
 Here, you'll see the number of experiments displayed, as well as a Gantt chart.
 Let's return in 5 minutes, this should give BugHog time to conduct at least 35 experiments when running with 8 parallel containers.
 Allow for a bit more time when running with less.
