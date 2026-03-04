@@ -14,7 +14,7 @@ As you explore the world of web browser, you stumble upon this intriguing artifa
 I say _dead_, because this particular bug has been fixed according to the linked bug report.
 Moreover it's juicy, as the reporter was awarded a bug bounty of $1000!
 Such bounties are not uncommon when bugs impact security policies, as is the case here, given that this bug acts as a bypass for the Content Security Policy (CSP)
-This piques the curiusity of your inner entomologist, making your mind grind on some very essential questions.
+This piques the curiosity of your inner entomologist, making your mind grind on some very essential questions.
 
 _Where did the bug come from? How long has it been around? Is it truly deceased?_
 
@@ -31,14 +31,14 @@ The fastest way is cloning this repository and downloading the pre-built Docker 
 These commands will set you up:
 
 ```bash
-git clone git@github.com:DistriNet/BugHog.git BugHog  # Clone repository
+git clone https://github.com/DistriNet/BugHog
 cd BugHog
-docker compose pull core web worker                   # Download images
-docker compose up -d core web                         # Boot the images
+./scripts/pull.sh    # Download images
+./scripts/start.sh   # Start BugHog
 ```
 
-If all went well, after a few minutes, you should be able to access BugHog's user interface by using your preferred browser to surf to <a href="http://localhost:5000" target="_blank">http://localhost:5000</a>.
-While BugHog will work out-of-the-box, some aspects can be configured in more detail if desired.
+If all went well, after a few minutes, you should be able to access BugHog's user interface by using your preferred browser to surf to <a href="http://localhost" target="_blank">http://localhost</a>.
+While BugHog will work out-of-the-box, some aspects can be configured in more detail if desired; see [Configuration options](Configuration-options).
 For now, we will use its default setup.
 
 
@@ -64,15 +64,15 @@ As you can see, it contains the web page that reproduces the bug, based on the r
 Now that we're sure BugHog is familiar with the bug, it's almost time to unleash it!
 We just have to give it a bit more guidance and off we go!
 
-The user interface presented at [http://localhost:5000](http://localhost:5000) might look a bit overwhelming at first, but for this adventure we'll only need a few of its functionalities.
+The user interface presented at [http://localhost](http://localhost) might look a bit overwhelming at first, but for this adventure we'll only need a few of its functionalities.
 
-> :bulb: If at any point you are not sure what something means, you can hoover over the little info signs and BugHog will try to explain it.
+> :bulb: If at any point you are not sure what something means, you can hover over the little info signs and BugHog will try to explain it.
 
 1. **Select the bug**
 
     First select the bug that we want to trace, by clicking the `Project` dropdown menu in the top-left corner and then selecting `CSP`.
     This action will populate the `Experiments` pane with all available experiments of the CSP category.
-    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug id), and tick its box to indicate that this exeperiment should be included in the evaluation.
+    Locate our bug, identified as `c971231` (here, the 'c' indicates that this is a Chromium bug, followed by the bug id), and tick its box to indicate that this experiment should be included in the evaluation.
     Now BugHog knows which bug we want to track.
 
 2. **Select the browser**
@@ -103,7 +103,7 @@ The user interface presented at [http://localhost:5000](http://localhost:5000) m
 
     The `Results` pane will display the progress and intermediary results of the evaluation.
     Use the `Select an experiment` dropdown menu to select `c971231`.
-    The information in this pane will now be updates based on the progress and results of this experiment.
+    The information in this pane will now be updated based on the progress and results of this experiment.
 
 6. **Let loose the BugHog!**
 
@@ -126,7 +126,7 @@ If all went well, you should see that at least 25 experiments are finished in th
 Click the yellow button to give BugHog a graceful pat on the back, this will make it finish its ongoing experiments and stop further tracking (this can take a minute).
 
 Interestingly, it appears our bug was resurrected in the past!
-Initially, it seemed to have been introduced around version 40 (hover over the first dot on the `Reproduced` line to verify this), and it was fixed around version 63 (verify this by hoovering over the first dot on the `Not reproduced` line thereafter).
+Initially, it seemed to have been introduced around version 40 (hover over the first dot on the `Reproduced` line to verify this), and it was fixed around version 63 (verify this by hovering over the first dot on the `Not reproduced` line thereafter).
 However, around version 74, approximately one and a half years later, it was reintroduced!
 In other words, the code base regressed, making this bug a regression bug.
 Fortunately, it was fixed for a second and final time around version 91.
@@ -190,10 +190,10 @@ What did we learn by pinpointing thus far?
 If you're interested in discovering how the bug was reintroduced, feel free to continue pinpointing!
 While tutorial ends here, you can always [leave a message](https://github.com/DistriNet/BugHog/issues) in case of issues.
 
-Whenever you want stop BugHog entirely, use the following command in its project folder:
+Whenever you want to stop BugHog entirely, use the following command in its project folder:
 
 ```bash
-docker compose down
+./scripts/stop.sh
 ```
 
 <!-- If you're interested in more bug tracking, the following bugs might be interesting to take a look at:
